@@ -1,0 +1,2 @@
+scenario_id,evidence_type,host,epoch,radiation,band,atmosphere,column_g_cm2,moment_pct_earth,incoming,surface,unit,source_id,converted_value,converted_unit,precision
+mars-rad,observation,Sun,Aug 2012–Jun 2013,GCR,,Mars,,,,210,µGy/day,RAD,0.21,mGy/day,approximate

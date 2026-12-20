@@ -1,0 +1,12 @@
+scenario_id,evidence_type,host,epoch,radiation,band,atmosphere,column_g_cm2,moment_pct_earth,incoming,surface,unit,source_id,reference_id,relative_exposure,shielding_fraction
+f0v-early,model,F0V,3.9 Ga,UV-B,280–315 nm,Earth analog,,,18.0,10.3,W/m²,RUG,sun-modern,12.90726817042606516290726817,0.4277777777777777777777777778
+f0v-modern,model,F0V,Modern,UV-B,280–315 nm,Earth analog,,,23.7,0.644,W/m²,RUG,sun-modern,0.8070175438596491228070175439,0.9728270042194092827004219409
+sun-early,model,Sun,3.9 Ga,UV-B,280–315 nm,Earth analog,,,5.77,3.41,W/m²,RUG,sun-modern,4.273182957393483709273182957,0.4090121317157712305025996534
+sun-modern,model,Sun,Modern,UV-B,280–315 nm,Earth analog,,,8.63,0.798,W/m²,RUG,sun-modern,1,0.9075318655851680185399768250
+k2v-early,model,K2V,3.9 Ga,UV-B,280–315 nm,Earth analog,,,2.00,1.19,W/m²,RUG,sun-modern,1.491228070175438596491228070,0.405
+k2v-modern,model,K2V,Modern,UV-B,280–315 nm,Earth analog,,,2.63,0.404,W/m²,RUG,sun-modern,0.5062656641604010025062656642,0.8463878326996197718631178707
+m3v-early,model,M3V,3.9 Ga,UV-B,280–315 nm,Earth analog,,,0.0737,0.0422,W/m²,RUG,sun-modern,0.05288220551378446115288220551,0.4274084124830393487109905020
+m3v-modern,model,M3V,Modern,UV-B,280–315 nm,Earth analog,,,0.0970,0.0120,W/m²,RUG,sun-modern,0.01503759398496240601503759398,0.8762886597938144329896907216
+gcr-100,model,,,GCR,,Earth composition,100,100,,171.46,mSv/year,ATRI,gcr-1036,504.2941176470588235294117647,
+gcr-500,model,,,GCR,,Earth composition,500,100,,8.70,mSv/year,ATRI,gcr-1036,25.58823529411764705882352941,
+gcr-1036,model,,,GCR,,Earth composition,1036,100,,0.34,mSv/year,ATRI,gcr-1036,1,

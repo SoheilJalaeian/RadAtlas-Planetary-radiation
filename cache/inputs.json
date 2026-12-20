@@ -1,0 +1,8 @@
+{
+  "config.json": "436b8ab5c2fcb4fb40af2c0f86c180c6522c4c8eb428c71476ef7dfe3f71ebed",
+  "data/exclusions.csv": "abbd5ffba165bc6cdb1b6901e2368fd42b46fc65dd9b5d3f49386721c96e82c5",
+  "data/manifest.csv": "623cdfaab5100940002e05f86c34679dc9aa6dc023eb7144adec4f04d15fe6b4",
+  "data/observations.csv": "63e26b6c7d0f13dd753f2450b0af9bf25c461ae9089903c9acf1adb10191a9cf",
+  "data/scenarios.csv": "57785e374f27b94e31c567fb13a271c53d8d7e88a1a8b5bfe4aaec1afe904bbc",
+  "data/sources.csv": "442120cd21b28c2c9fb4b1cb1d58630bdabac85f7968d1258bc1d4a1778a61fd"
+}

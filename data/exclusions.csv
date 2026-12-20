@@ -1,0 +1,8 @@
+source_id,scope,reason
+JOUX,Environmental tally,Enteric comparator omitted from the marine subset.
+JOUX,Binary evaluation,Three response groups. No merging of intermediate outcomes.
+MASE,Binary evaluation,Survival curves do not define the two required classes.
+REPAR,Strain labels,Methods transfer a phenotype by species name. This cannot verify the measured strain or establish negative labels.
+ZEN,Strain labels,Temperature and pH categories do not measure radiation response.
+NCBI,Strain labels,Assembly metadata alone do not document a measured radiation outcome.
+RAD,Model comparisons,Observed absorbed dose rate on Mars is separate from the modeled annual dose equivalents.

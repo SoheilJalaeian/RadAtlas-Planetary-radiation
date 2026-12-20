@@ -1,0 +1,21 @@
+# Local development
+.venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.github/modernize/.runtime/
+.DS_Store
+Thumbs.db
+__pycache__/
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+*.py[cod]
+
+# Keep the reviewed input checksums and one complete set of results.
+/cache/*
+!/cache/inputs.json
+/verification/
+/*.zip

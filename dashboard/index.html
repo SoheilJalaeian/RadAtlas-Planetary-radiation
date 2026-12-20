@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RadAtlas · Planetary radiation</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a href="#overview" class="brand" aria-label="RadAtlas overview">
+      <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true">
+        <defs><linearGradient id="glow" x1="0" y1="0" x2="0.8" y2="1">
+          <stop stop-color="#d6c4ff"/><stop offset="1" stop-color="#7553ff"/>
+        </linearGradient></defs>
+        <circle cx="21" cy="21" r="13.4" fill="url(#glow)"/>
+        <g transform="rotate(-35 21 21)" fill="none">
+          <path d="M1 21Q21 33 41 21" stroke="#0b0c14" stroke-width="4"/>
+          <path d="M8 16C-17 28 59 28 34 16" stroke="#c0abff" stroke-width="2.3"/>
+        </g>
+        <path d="M33 1l1.2 3.8L38 6l-3.8 1.2L33 11l-1.2-3.8L28 6l3.8-1.2Z" fill="#c9b8ff"/>
+      </svg>RadAtlas
+    </a>
+    <nav aria-label="Main">
+      <a href="#overview"><i data-icon="grid"></i>Overview</a>
+      <a href="#data"><i data-icon="table"></i>Data explorer</a>
+      <a href="#evidence"><i data-icon="flask"></i>Evidence</a>
+      <a href="#references"><i data-icon="book"></i>References</a>
+    </nav>
+    <button class="export" data-action="export"><i data-icon="download"></i>Export data</button>
+  </div>
+</header>
+<noscript>This interactive audit requires JavaScript. Open REPORT.html for the static report.</noscript>
+<main class="wrap">
+  <section id="overview">
+    <div class="hero">
+      <h1>Planetary radiation</h1>
+      <p>Surface exposure across stellar hosts and atmospheric conditions.</p>
+      <div id="stats"></div>
+    </div>
+    <div class="grid">
+      <article class="uv">
+        <div class="row">
+          <h2>UV-B by host star <button class="icon" aria-label="About the UV-B chart" data-action="uv-info"><i data-icon="info"></i></button></h2>
+          <select id="metric" aria-label="UV-B chart metric">
+            <option value="surface">Surface irradiance</option>
+            <option value="incoming">Incoming irradiance</option>
+            <option value="shielding">Shielding</option>
+            <option value="relative">Relative exposure</option>
+          </select>
+        </div>
+        <div class="row keys">
+          <div class="legend"><span>3.9 Ga</span><span>Modern</span></div>
+          <label class="switch"><input id="log" type="checkbox" checked role="switch">Log scale</label>
+        </div>
+        <div id="plot"></div>
+        <div class="insight"><i data-icon="spark"></i><div id="takeaway"></div></div>
+      </article>
+      <article class="inspect">
+        <div class="row">
+          <h2>Scenario inspector</h2>
+          <button class="icon" data-action="reset" title="Reset UV-B view" aria-label="Reset UV-B view"><i data-icon="reset"></i></button>
+        </div>
+        <div class="fields">
+          <label>Host star<span class="star-select"><span id="sun-icon" aria-hidden="true"></span><select id="host"></select></span></label>
+          <label>Atmospheric epoch<select id="epoch"><option>Modern</option><option>3.9 Ga</option></select></label>
+        </div>
+        <div id="readout" aria-live="polite"></div>
+        <button class="formula" data-action="calculate"><i data-icon="calculator"></i>View calculations<i data-icon="right"></i></button>
+      </article>
+      <article class="cosmic">
+        <div class="row">
+          <h2>Galactic cosmic rays <button class="icon" aria-label="About the cosmic-ray cases" data-action="gcr-info"><i data-icon="info"></i></button></h2>
+          <select id="dose" aria-label="Cosmic-ray chart metric"><option value="surface">Annual dose</option><option value="relative_exposure">Relative dose</option></select>
+        </div>
+        <div id="gcr"></div>
+      </article>
+      <article class="mars">
+        <canvas id="planet" width="360" height="360" aria-hidden="true"></canvas>
+        <div class="row"><h2>Mars observation</h2></div>
+        <div id="rad"></div>
+      </article>
+    </div>
+    <article class="summary">
+      <div class="row"><h2>Laboratory evidence</h2><a class="link" href="#evidence">Explore evidence <i data-icon="right"></i></a></div>
+      <div id="summary"></div>
+    </article>
+  </section>
+
+  <section id="data" hidden>
+    <h1>Data explorer</h1>
+    <p>Inspect the published inputs and calculated results. Select a row for the arithmetic.</p>
+    <article>
+      <div class="row wraprow">
+        <div class="segments" id="datasets"></div>
+        <div class="filters">
+          <button class="secondary" id="compare" data-action="compare"><i data-icon="compare"></i>Compare cases</button>
+          <button class="secondary" data-action="table-csv"><i data-icon="download"></i>CSV</button>
+        </div>
+      </div>
+      <div id="datatable"></div>
+    </article>
+    <article id="params"></article>
+  </section>
+
+  <section id="evidence" hidden>
+    <h1>Laboratory evidence</h1>
+    <p>None of the 22 comparisons supports a survival estimate. Zero coverage means no comparable measurements.</p>
+    <div id="studies" class="twins"></div>
+    <article>
+      <div class="row wraprow">
+        <h2>Comparability checks <span class="count" id="count"></span></h2>
+        <div class="filters">
+          <select id="family" aria-label="Filter model family"><option value="">All models</option><option>UV-B</option><option value="GCR">Cosmic rays</option></select>
+          <select id="endpoint" aria-label="Filter laboratory endpoint"><option value="">All endpoints</option><option>UV-B</option><option>Ionizing</option></select>
+        </div>
+      </div>
+      <p>Select a pair to see all failed checks. Each scenario reuses the same study isolates, so counts cannot be added across rows.</p>
+      <div id="matrix"></div>
+    </article>
+    <article id="exclusions"></article>
+  </section>
+
+  <section id="references" hidden>
+    <h1>References</h1>
+    <p>The source register includes the exact locations, access dates and reuse notes for the audit. Publication links open online.</p>
+    <div id="sources"></div>
+    <article><h2>Input verification</h2>
+      <p>The offline audit checks these SHA-256 digests before calculating exposures.</p>
+      <div id="hashes"></div>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><span><i data-icon="shield"></i> Offline audit</span><span>Physical exposures only · No survival predictions</span></footer>
+<dialog aria-labelledby="dialog-heading">
+  <div class="row"><h2 id="dialog-heading"></h2><button class="icon" aria-label="Close" data-action="close"><i data-icon="close"></i></button></div>
+  <div id="body"></div>
+</dialog>
+<script type="application/json" id="payload">AUDIT_JSON</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>

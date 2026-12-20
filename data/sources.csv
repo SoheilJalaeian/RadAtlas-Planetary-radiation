@@ -1,0 +1,9 @@
+source_id,citation,location,url,accessed,reuse
+RUG,Rugheimer et al. (2015) ApJ 806 137,arXiv 1506.07200v1 p. 10 Table A2,https://arxiv.org/pdf/1506.07200v1#page=10,2026-12-20,Selected numerical facts only. See arXiv record for licence.
+ATRI,Atri et al. (2013) Galactic cosmic ray induced radiation dose on terrestrial exoplanets,arXiv 1307.4704v2 p. 20 Table XV at 100% magnetic moment,https://arxiv.org/pdf/1307.4704v2#page=20,2026-12-20,Selected numerical facts only. See arXiv record for licence.
+RAD,NASA/JPL-Caltech/SwRI (2013) Radiation Measurements on Mars,Curiosity RAD graph description for August 2012 to June 2013,https://science.nasa.gov/resource/radiation-measurements-on-mars/,2026-12-20,Credited approximate value only. https://www.nasa.gov/nasa-brand-center/images-and-media/
+JOUX,Joux et al. (1999) Appl Environ Microbiol 65 3820–3827,Introduction and UV-B irradiation methods and Fig. 1 with associated results,https://journals.asm.org/doi/10.1128/AEM.65.9.3820-3827.1999,2026-12-20,Aggregate facts only. No licence assumed for text or figures.
+MASE,Beblo-Vranesevic et al. (2018) FEMS Microbiol Lett 365 fny044,Methods and Fig. 1 panels G–L,https://pmc.ncbi.nlm.nih.gov/articles/PMC5939664/,2026-12-20,Aggregate summary adapted under CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+REPAR,Repar et al. (2017) Genetics 205 1677,Methods on data set assembly and Table 1,https://academic.oup.com/genetics/article/205/4/1677/6066445,2026-12-20,Citation and exclusion rationale only.
+ZEN,Safari et al. (2025) Zenodo record 17148767,Dataset description version 1.0.0,https://zenodo.org/records/17148767,2026-12-20,Metadata cited only. No archive redistributed.
+NCBI,NCBI Datasets,Genome assembly report schema,https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/data-reports/genome-assembly/,2026-12-20,Documentation link only.

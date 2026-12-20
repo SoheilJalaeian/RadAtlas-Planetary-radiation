@@ -1,0 +1,3 @@
+source_id,endpoint_id,subset,measured_strains,quantity,unit,spectrum,time_basis,sample_state,reported_groups
+JOUX,UV-B,Marine isolates in Fig. 1,5,Fluence,J/m²,Artificial UV-B (paper defines 290–320 nm),Laboratory exposure,Liquid suspension,Sensitive 2 / intermediate 2 / resistant 1
+MASE,Ionizing,Environmental isolates in Fig. 1 G–L,6,Absorbed dose,Gy,X-rays,Acute laboratory exposure,Anoxic liquid suspension,Survival curves without a common binary classification

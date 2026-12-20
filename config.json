@@ -1,0 +1,16 @@
+{
+  "mode": "audit",
+  "synthetic_data": false,
+  "references": {"UV-B": "sun-modern", "GCR": "gcr-1036"},
+  "pilot_requirements_from_roadmap": {
+    "min_strains": 30,
+    "min_per_class": 10,
+    "min_genera_per_class": 3,
+    "genus_disjoint_folds": 3,
+    "require_published_binary_classes": true
+  },
+  "endpoint_decisions": {
+    "UV-B": {"source": "JOUX", "status": "Descriptive only"},
+    "Ionizing": {"source": "MASE", "status": "Descriptive only"}
+  }
+}
