@@ -21,7 +21,7 @@ The Python audit embeds its results in the standalone HTML file at build time. T
 
 ## Reproduce the analysis
 
-Use PowerShell with Git and CPython 3.14. Clone the private repository with an account that has access, or start in an existing checkout and skip the first two commands. Installation requires package access or a local wheel cache.
+Use PowerShell with Git and CPython 3.14. Clone the repository, or start in an existing checkout and skip the first two commands. Installation requires package access or a local wheel cache.
 
 ```powershell
 git clone https://github.com/SoheilJalaeian/RadAtlas-Planetary-radiation.git
@@ -68,18 +68,20 @@ The evidence rules in `audit.py` describe four specific model–study pairings. 
 
 ## Verification record
 
-The project was verified on Windows 11 with CPython 3.14.0 in a fresh virtual environment using [requirements.txt](requirements.txt). The application needs no GPU. The following timings include chart and report generation with a warm font cache. They exclude interpreter startup, dependency installation and source review.
-
-| Run | Elapsed | Peak working set |
-|---|---:|---:|
-| [Primary](results/run.json) | 0.835 s | 92.63 MiB |
-| Fresh comparison (local `verification/run.json`) | 0.927 s | 92.95 MiB |
+The [published run](results/run.json) used Python 3.14.11 on Linux with Pillow
+13.0.0 and the [pinned environment](requirements.txt). The
+[verification job](https://github.com/SoheilJalaeian/RadAtlas-Planetary-radiation/actions/runs/53074762906)
+built the report twice offline. The comparison run took 0.483 s
+and peaked at 106.07 MiB. It reproduced all deterministic outputs
+byte for byte. The chart pixels, seven CSV files and Markdown report matched
+the earlier snapshot. PNG encoding and the offline dashboard changed. No GPU
+is needed.
 
 All 18 tests passed. They check the published rows against the roadmap, reference ratios, epoch ordering, Mars separation, unit and input validation, evidence counts, duplicate prevention, checksum enforcement, empty performance files and independent offline reruns. The dashboard tests check the embedded data against the audit and the downloadable CSVs against the source files. Tests exercise invalid fields on copies of reviewed rows without adding fabricated observations to the analysis.
 
-The final comparison matched all seven CSVs, two PNGs, both reports and the dashboard byte for byte. The run logs are excluded because timings and timestamps vary. Use the same rendering environment for a byte comparison. Font libraries and platform differences may affect images across machines.
+The run logs are excluded because timings and timestamps vary. Use the same rendering environment for a byte comparison. Font libraries and platform differences may affect images across machines.
 
-The repository includes one set of results for offline viewing. Git ignores the local `verification/` directory. [GitHub Actions](.github/workflows/audit.yml) runs the tests, compares two fresh builds on the same runner and checks the generated CSVs and Markdown report against the committed copies.
+The repository includes one set of results for offline viewing. Git ignores the local `verification/` directory. [GitHub Actions](.github/workflows/audit.yml) runs the tests, compares two fresh builds on the same runner and compares the generated CSVs, Markdown report, dashboard and chart pixels against the committed copies.
 
 ## Short walkthrough
 
