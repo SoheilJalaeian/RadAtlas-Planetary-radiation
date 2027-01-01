@@ -2,7 +2,7 @@ name: Verify RadAtlas
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'security/**']
   pull_request:
   workflow_dispatch:
 
@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
           cache: pip
@@ -32,3 +32,23 @@ jobs:
           for file in results/*.csv results/REPORT.md; do
             cmp "$file" "verification/first/${file#results/}"
           done
+      - name: Compare rendered charts with the published figures
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageStat
+
+          charts = sorted(Path("results/figures").glob("*.png"))
+          if {p.name for p in charts} != {"exposures.png", "shortfall.png"}:
+              raise SystemExit("Unexpected reference chart set")
+          for chart in charts:
+              with Image.open(chart) as ref, Image.open(Path("verification/first/figures") / chart.name) as new:
+                  if ref.size != new.size:
+                      raise SystemExit(f"Dimensions changed for {chart}")
+                  diff = ImageChops.difference(ref.convert("RGBA"), new.convert("RGBA"))
+                  error = max(ImageStat.Stat(diff).rms)
+                  print(chart, "maximum channel RMS difference", error)
+                  # Allow minor cross-platform font rasterization differences.
+                  if error > 2:
+                      raise SystemExit(f"Review rendering change in {chart}")
+          PY
