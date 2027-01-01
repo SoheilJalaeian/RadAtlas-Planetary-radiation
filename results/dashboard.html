@@ -703,7 +703,20 @@ function pairView(p) {
     <h3>Failed checks</h3><ol>${p.failed_checks.split(" | ").map(reason=>`<li>${reason}</li>`).join("")}</ol>
     <p>${p.permitted_conclusion}.</p><div class="details">${cite(p.model_source)}${cite(p.study_source)}</div>`);
 }
-$("exclusions").innerHTML = "<h2>Exclusion log</h2>" + db.exclusions.map(e=>`<div class="entry"><b>${e.source_id} · ${e.scope}</b><p>${e.reason}</p></div>`).join("");
+const exclusions = $("exclusions");
+const heading = document.createElement("h2");
+heading.textContent = "Exclusion log";
+exclusions.replaceChildren(heading);
+for (const entry of db.exclusions) {
+  const row = document.createElement("div");
+  row.className = "entry";
+  const label = document.createElement("b");
+  label.textContent = entry.source_id + " · " + entry.scope;
+  const reason = document.createElement("p");
+  reason.textContent = entry.reason;
+  row.append(label, reason);
+  exclusions.append(row);
+}
 $("sources").innerHTML = sources.map(s=>`<article><div class="row">
   <h3><span class="tag">${s.source_id}</span> ${s.citation}</h3>
   <a class="link" target="_blank" rel="noopener noreferrer" href="${s.url}" aria-label="Open ${s.citation}">Open ${icon("external")}</a></div>
